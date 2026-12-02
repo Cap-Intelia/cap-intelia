@@ -80,7 +80,7 @@ export function Footer() {
         </div>
         <div>
           <div className="mb-4 font-display font-semibold">Nos thématiques</div>
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2">
             {GROUPS.map((g) => (
               <div key={g}>
                 <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent-soft">{g}</div>

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Cap-intelia — L'IA au service de la croissance des TPE et PME" },
-      { name: "description", content: "Conférences, conseil, formations et agents IA pour les TPE et PME françaises. 12 thématiques, des packs clairs et un test de maturité IA gratuit." },
+      { name: "description", content: "Conférences, conseil, formations et agents IA pour les TPE et PME françaises. 8 thématiques, des packs clairs et un test de maturité IA gratuit." },
       { property: "og:title", content: "Cap-intelia — L'IA au service de votre croissance" },
       { property: "og:description", content: "Inspirer, conseiller, former, déployer : l'IA sans jargon pour les TPE et PME." },
       { property: "og:type", content: "website" },
@@ -25,10 +25,10 @@ function Home() {
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
             <p className="eyebrow">Pour les TPE et PME françaises</p>
             <h1 className="mt-5 text-5xl font-bold leading-[1.02] text-primary md:text-7xl">L'IA au service de votre croissance, sans jargon.</h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Dix usages concrets, du référencement à la facturation. Nous inspirons, conseillons, formons et déployons avec vous : de la première conférence au premier workflow en production.</p>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Huit usages concrets, du référencement aux agents IA. Nous inspirons, conseillons, formons et déployons avec vous : de la première conférence au premier workflow en production.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={CONTACT.rdv} className="btn btn-accent">Prendre rendez-vous</a>
-              <Link to="/thematiques" className="btn btn-outline">Explorer les 12 thématiques</Link>
+              <Link to="/thematiques" className="btn btn-outline">Explorer les 8 thématiques</Link>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground shadow-soft md:p-14 animate-in fade-in zoom-in-95 duration-700">
@@ -48,7 +48,7 @@ function Home() {
 
       <section className="pb-24">
         <div className="container-site">
-          <h2 className="text-3xl font-bold text-primary md:text-5xl">12 thématiques pour votre quotidien d'entreprise</h2>
+          <h2 className="text-3xl font-bold text-primary md:text-5xl">8 thématiques pour votre quotidien d'entreprise</h2>
           <p className="mt-4 text-muted-foreground">Chaque thématique se décline en pack sur les quatre piliers : choisissez votre point d'entrée.</p>
           <ThemeGrid />
         </div>
