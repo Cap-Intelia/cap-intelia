@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { ContactForm } from "@/components/ContactForm";
 import { CONTACT, GROUPS, PILLARS, THEMES } from "@/lib/site";
 
 const NAV = [
@@ -68,7 +69,7 @@ export function CtaBand() {
 export function Footer() {
   return (
     <footer className="bg-primary-deep py-16 text-primary-foreground">
-      <div className="container-site grid gap-10 md:grid-cols-[1.3fr_2fr_0.8fr]">
+      <div className="container-site grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_1.8fr_0.8fr_1.3fr]">
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm text-primary-foreground/70">L'IA au service de la croissance, de l'adoption et de la performance des TPE et PME.</p>
@@ -99,6 +100,10 @@ export function Footer() {
             {PILLARS.map((p) => <li key={p.name}><Link to="/methode" className="hover:text-primary-foreground">{p.name}</Link></li>)}
             <li><Link to="/test" className="text-accent-soft">Test de maturité IA</Link></li>
           </ul>
+        </div>
+        <div>
+          <div className="mb-4 font-display font-semibold">Nous écrire</div>
+          <ContactForm />
         </div>
       </div>
       <div className="container-site mt-12 flex flex-col justify-between gap-3 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/60 md:flex-row">
