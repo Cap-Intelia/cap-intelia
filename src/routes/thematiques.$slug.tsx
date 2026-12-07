@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { CtaBand } from "@/components/SiteLayout";
+import { SeoExpertContent } from "@/components/SeoExpertContent";
 import { CONTACT, GENERIC_FAQ, PACKS, SEO_FAQ, THEMES, themePacks } from "@/lib/site";
 
 export const Route = createFileRoute("/thematiques/$slug")({
@@ -40,6 +41,7 @@ function ThemePage() {
           <p className="mt-6 max-w-4xl text-lg text-muted-foreground">{t.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#packs" className="btn btn-accent">Voir les 4 packs</a>
+            {t.slug === "seo-geo" && <a href="#expert-ia" className="btn btn-outline">Conseils Expert IA</a>}
             <a href={CONTACT.rdv} className="btn btn-outline">Prendre rendez-vous</a>
           </div>
         </div>
@@ -66,13 +68,16 @@ function ThemePage() {
         </section>
       )}
 
-      <section id="packs" className="py-20">
+      {t.slug === "seo-geo" && <SeoExpertContent />}
+
+      <section id="packs" className="scroll-mt-24 py-20">
         <div className="container-site">
           <h2 className="text-3xl font-bold text-primary md:text-5xl">Le pack {t.title}, en 4 étapes</h2>
           <p className="mt-4 text-muted-foreground">Commencez où vous en êtes. Chaque pack peut se combiner avec le suivant.</p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {packs.map((p, i) => {
-              const base = PACKS[i]!;
+              const base = PACKS[i];
+              if (!base) return null;
               const dark = i === 3;
               return (
                 <div key={p.name} className={`flex flex-col rounded-2xl border p-7 ${dark ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}>

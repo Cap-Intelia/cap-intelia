@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the SEO/GEO expert editorial section in a dedicated browser-safe component, rendered only for the matching theme, to avoid adding topic-specific content to other service pages.
