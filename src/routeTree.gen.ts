@@ -13,8 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as MethodeRouteImport } from './routes/methode'
 import { Route as PacksRouteImport } from './routes/packs'
-import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as TestRouteImport } from './routes/test'
+import { Route as RessourcesIndexRouteImport } from './routes/ressources.index'
+import { Route as RessourcesGuideGeoTpePmeRouteImport } from './routes/ressources.guide-geo-tpe-pme'
 import { Route as ThematiquesIndexRouteImport } from './routes/thematiques.index'
 import { Route as ThematiquesSlugRouteImport } from './routes/thematiques.$slug'
 
@@ -38,16 +39,22 @@ const PacksRoute = PacksRouteImport.update({
   path: '/packs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RessourcesRoute = RessourcesRouteImport.update({
-  id: '/ressources',
-  path: '/ressources',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TestRoute = TestRouteImport.update({
   id: '/test',
   path: '/test',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RessourcesIndexRoute = RessourcesIndexRouteImport.update({
+  id: '/ressources/',
+  path: '/ressources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RessourcesGuideGeoTpePmeRoute =
+  RessourcesGuideGeoTpePmeRouteImport.update({
+    id: '/ressources/guide-geo-tpe-pme',
+    path: '/ressources/guide-geo-tpe-pme',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ThematiquesIndexRoute = ThematiquesIndexRouteImport.update({
   id: '/thematiques/',
   path: '/thematiques/',
@@ -64,9 +71,10 @@ export interface FileRoutesByFullPath {
   '/a-propos': typeof AProposRoute
   '/methode': typeof MethodeRoute
   '/packs': typeof PacksRoute
-  '/ressources': typeof RessourcesRoute
   '/test': typeof TestRoute
+  '/ressources/guide-geo-tpe-pme': typeof RessourcesGuideGeoTpePmeRoute
   '/thematiques/$slug': typeof ThematiquesSlugRoute
+  '/ressources/': typeof RessourcesIndexRoute
   '/thematiques/': typeof ThematiquesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -74,9 +82,10 @@ export interface FileRoutesByTo {
   '/a-propos': typeof AProposRoute
   '/methode': typeof MethodeRoute
   '/packs': typeof PacksRoute
-  '/ressources': typeof RessourcesRoute
   '/test': typeof TestRoute
+  '/ressources/guide-geo-tpe-pme': typeof RessourcesGuideGeoTpePmeRoute
   '/thematiques/$slug': typeof ThematiquesSlugRoute
+  '/ressources': typeof RessourcesIndexRoute
   '/thematiques': typeof ThematiquesIndexRoute
 }
 export interface FileRoutesById {
@@ -85,9 +94,10 @@ export interface FileRoutesById {
   '/a-propos': typeof AProposRoute
   '/methode': typeof MethodeRoute
   '/packs': typeof PacksRoute
-  '/ressources': typeof RessourcesRoute
   '/test': typeof TestRoute
+  '/ressources/guide-geo-tpe-pme': typeof RessourcesGuideGeoTpePmeRoute
   '/thematiques/$slug': typeof ThematiquesSlugRoute
+  '/ressources/': typeof RessourcesIndexRoute
   '/thematiques/': typeof ThematiquesIndexRoute
 }
 export interface FileRouteTypes {
@@ -97,9 +107,10 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/methode'
     | '/packs'
-    | '/ressources'
     | '/test'
+    | '/ressources/guide-geo-tpe-pme'
     | '/thematiques/$slug'
+    | '/ressources/'
     | '/thematiques/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -107,9 +118,10 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/methode'
     | '/packs'
-    | '/ressources'
     | '/test'
+    | '/ressources/guide-geo-tpe-pme'
     | '/thematiques/$slug'
+    | '/ressources'
     | '/thematiques'
   id:
     | '__root__'
@@ -117,9 +129,10 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/methode'
     | '/packs'
-    | '/ressources'
     | '/test'
+    | '/ressources/guide-geo-tpe-pme'
     | '/thematiques/$slug'
+    | '/ressources/'
     | '/thematiques/'
   fileRoutesById: FileRoutesById
 }
@@ -128,9 +141,10 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   MethodeRoute: typeof MethodeRoute
   PacksRoute: typeof PacksRoute
-  RessourcesRoute: typeof RessourcesRoute
   TestRoute: typeof TestRoute
+  RessourcesGuideGeoTpePmeRoute: typeof RessourcesGuideGeoTpePmeRoute
   ThematiquesSlugRoute: typeof ThematiquesSlugRoute
+  RessourcesIndexRoute: typeof RessourcesIndexRoute
   ThematiquesIndexRoute: typeof ThematiquesIndexRoute
 }
 
@@ -164,18 +178,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PacksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ressources': {
-      id: '/ressources'
-      path: '/ressources'
-      fullPath: '/ressources'
-      preLoaderRoute: typeof RessourcesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/test': {
       id: '/test'
       path: '/test'
       fullPath: '/test'
       preLoaderRoute: typeof TestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/': {
+      id: '/ressources/'
+      path: '/ressources'
+      fullPath: '/ressources/'
+      preLoaderRoute: typeof RessourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/guide-geo-tpe-pme': {
+      id: '/ressources/guide-geo-tpe-pme'
+      path: '/ressources/guide-geo-tpe-pme'
+      fullPath: '/ressources/guide-geo-tpe-pme'
+      preLoaderRoute: typeof RessourcesGuideGeoTpePmeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thematiques/': {
@@ -200,9 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   MethodeRoute: MethodeRoute,
   PacksRoute: PacksRoute,
-  RessourcesRoute: RessourcesRoute,
   TestRoute: TestRoute,
+  RessourcesGuideGeoTpePmeRoute: RessourcesGuideGeoTpePmeRoute,
   ThematiquesSlugRoute: ThematiquesSlugRoute,
+  RessourcesIndexRoute: RessourcesIndexRoute,
   ThematiquesIndexRoute: ThematiquesIndexRoute,
 }
 export const routeTree = rootRouteImport
