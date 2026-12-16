@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as AgentsIaRouteImport } from './routes/agents-ia'
+import { Route as FormationIaRouteImport } from './routes/formation-ia'
 import { Route as MethodeRouteImport } from './routes/methode'
 import { Route as PacksRouteImport } from './routes/packs'
 import { Route as TestRouteImport } from './routes/test'
@@ -27,6 +29,16 @@ const IndexRoute = IndexRouteImport.update({
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsIaRoute = AgentsIaRouteImport.update({
+  id: '/agents-ia',
+  path: '/agents-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationIaRoute = FormationIaRouteImport.update({
+  id: '/formation-ia',
+  path: '/formation-ia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodeRoute = MethodeRouteImport.update({
@@ -69,6 +81,8 @@ const ThematiquesSlugRoute = ThematiquesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/agents-ia': typeof AgentsIaRoute
+  '/formation-ia': typeof FormationIaRoute
   '/methode': typeof MethodeRoute
   '/packs': typeof PacksRoute
   '/test': typeof TestRoute
@@ -80,6 +94,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/agents-ia': typeof AgentsIaRoute
+  '/formation-ia': typeof FormationIaRoute
   '/methode': typeof MethodeRoute
   '/packs': typeof PacksRoute
   '/test': typeof TestRoute
@@ -92,6 +108,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/agents-ia': typeof AgentsIaRoute
+  '/formation-ia': typeof FormationIaRoute
   '/methode': typeof MethodeRoute
   '/packs': typeof PacksRoute
   '/test': typeof TestRoute
@@ -105,6 +123,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
+    | '/agents-ia'
+    | '/formation-ia'
     | '/methode'
     | '/packs'
     | '/test'
@@ -116,6 +136,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/a-propos'
+    | '/agents-ia'
+    | '/formation-ia'
     | '/methode'
     | '/packs'
     | '/test'
@@ -127,6 +149,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/a-propos'
+    | '/agents-ia'
+    | '/formation-ia'
     | '/methode'
     | '/packs'
     | '/test'
@@ -139,6 +163,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
+  AgentsIaRoute: typeof AgentsIaRoute
+  FormationIaRoute: typeof FormationIaRoute
   MethodeRoute: typeof MethodeRoute
   PacksRoute: typeof PacksRoute
   TestRoute: typeof TestRoute
@@ -162,6 +188,20 @@ declare module '@tanstack/react-router' {
       path: '/a-propos'
       fullPath: '/a-propos'
       preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents-ia': {
+      id: '/agents-ia'
+      path: '/agents-ia'
+      fullPath: '/agents-ia'
+      preLoaderRoute: typeof AgentsIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formation-ia': {
+      id: '/formation-ia'
+      path: '/formation-ia'
+      fullPath: '/formation-ia'
+      preLoaderRoute: typeof FormationIaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/methode': {
@@ -219,6 +259,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
+  AgentsIaRoute: AgentsIaRoute,
+  FormationIaRoute: FormationIaRoute,
   MethodeRoute: MethodeRoute,
   PacksRoute: PacksRoute,
   TestRoute: TestRoute,

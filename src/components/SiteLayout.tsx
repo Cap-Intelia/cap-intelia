@@ -4,11 +4,10 @@ import { ContactForm } from "@/components/ContactForm";
 import { CONTACT, GROUPS, PILLARS, THEMES } from "@/lib/site";
 
 const NAV = [
-  { to: "/methode", label: "Notre méthode" },
+  { to: "/formation-ia", label: "Formation IA" },
+  { to: "/agents-ia", label: "Agents IA" },
   { to: "/thematiques", label: "Thématiques" },
-  { to: "/packs", label: "Packs" },
   { to: "/ressources", label: "Ressources" },
-  { to: "/a-propos", label: "À propos" },
 ] as const;
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -25,7 +24,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
       <div className="container-site flex h-20 items-center justify-between gap-6">
         <Logo />
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="text-[15px] text-foreground hover:text-accent" activeProps={{ className: "text-accent" }}>
               {n.label}
@@ -98,6 +97,9 @@ export function Footer() {
           <div className="mb-4 font-display font-semibold">Notre méthode</div>
           <ul className="space-y-1.5 text-sm text-primary-foreground/75">
             {PILLARS.map((p) => <li key={p.name}><Link to="/methode" className="hover:text-primary-foreground">{p.name}</Link></li>)}
+            <li><Link to="/packs" className="hover:text-primary-foreground">Packs et tarifs</Link></li>
+            <li><Link to="/a-propos" className="hover:text-primary-foreground">À propos</Link></li>
+            <li><Link to="/ressources/guide-geo-tpe-pme" className="hover:text-primary-foreground">Guide GEO</Link></li>
             <li><Link to="/test" className="text-accent-soft">Test de maturité IA</Link></li>
           </ul>
         </div>

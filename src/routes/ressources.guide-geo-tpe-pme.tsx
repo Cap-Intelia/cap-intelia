@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Download } from "lucide-react";
 import { CtaBand } from "@/components/SiteLayout";
 
 const TITLE = "GEO : comment rendre votre TPE ou PME visible dans les réponses des IA";
 const DESCRIPTION =
   "Guide pratique du GEO (Generative Engine Optimization) pour les dirigeants de TPE et PME : comment les IA choisissent leurs sources, 6 actions concrètes, ce que vous pouvez ignorer et comment mesurer.";
 const PUBLISHED = "2026-12-14";
+const URL = "https://cap-intelia.lovable.app/ressources/guide-geo-tpe-pme";
 
 const ACTIONS = [
   {
@@ -70,8 +72,10 @@ export const Route = createFileRoute("/ressources/guide-geo-tpe-pme")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
       { property: "article:published_time", content: PUBLISHED },
+      { property: "og:url", content: URL },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: URL }],
     scripts: [
       {
         type: "application/ld+json",
@@ -106,8 +110,12 @@ function GeoGuide() {
             <p className="mt-6 text-lg text-muted-foreground">
               Vos clients ne se contentent plus de taper trois mots dans Google. Ils demandent à ChatGPT, Perplexity, Gemini ou au mode IA de Google de leur recommander un prestataire. Le GEO consiste à faire en sorte que votre entreprise soit comprise, citée et recommandée dans ces réponses. Bonne nouvelle : pour une TPE ou une PME, l'essentiel repose sur des actions simples.
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <a href="/guide-geo-tpe-pme.pdf" download className="btn btn-primary"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le guide en PDF</a>
+              <p className="text-sm text-muted-foreground">8 min de lecture · Plan d’action sur 30 jours</p>
+            </div>
             <p className="mt-6 text-sm text-muted-foreground">
-              Par l'équipe Cap-intelia · Publié le <time dateTime={PUBLISHED}>14 décembre 2026</time> · 8 min de lecture
+              Par l'équipe Cap-intelia · Publié le <time dateTime={PUBLISHED}>14 décembre 2026</time>
             </p>
           </div>
         </header>
