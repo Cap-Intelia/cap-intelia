@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Keep the SEO/GEO expert editorial section in a dedicated browser-safe component, rendered only for the matching theme, to avoid adding topic-specific content to other service pages.
+- Keep the training and agent service overviews on dedicated public routes, separate from thematic pack pages, so each offer remains directly accessible.
+- Serve the GEO PDF as a static project asset alongside its article so downloads need no external service or database.

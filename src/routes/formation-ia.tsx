@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, GraduationCap, MessageSquare, ShieldCheck, Users, Wrench } from "lucide-react";
 import { CtaBand } from "@/components/SiteLayout";
@@ -40,15 +41,14 @@ function FormationPage() {
   return (
     <main>
       <section className="relative overflow-hidden py-16 md:py-24">
-        <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
           <div>
             <p className="eyebrow">Formation IA pour les salariés</p>
             <h1 className="mt-5 text-5xl font-bold leading-[1.03] text-primary md:text-7xl">Vos équipes ne viennent pas écouter parler d’IA. Elles viennent apprendre à travailler avec.</h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">Des formations pratiques, adaptées à votre secteur et à vos outils, pour transformer les essais isolés en compétences utiles et partagées. Aucun prérequis technique.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Demande de formation IA pour mes équipes")}`} className="btn btn-accent">Construire ma formation <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a>
-              <a href="#formats" className="btn btn-outline">Voir les formats et tarifs</a>
+              <Button asChild variant="ghost" className="h-auto"><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Demande de formation IA pour mes équipes")}`} className="btn btn-accent">Construire ma formation <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a></Button>
+              <Button asChild variant="ghost" className="h-auto"><a href="#formats" className="btn btn-outline">Voir les formats et tarifs</a></Button>
             </div>
           </div>
           <aside className="rounded-3xl bg-primary p-8 text-primary-foreground shadow-soft md:p-10">
@@ -93,7 +93,7 @@ function FormationPage() {
                 <h3 className={`mt-5 text-3xl font-bold ${index === 2 ? "" : "text-primary"}`}>{format.name}</h3>
                 <p className={`mt-3 leading-relaxed ${index === 2 ? "text-primary-foreground/75" : "text-muted-foreground"}`}>{format.text}</p>
                 <ul className={`mt-6 flex-1 space-y-2 text-sm ${index === 2 ? "text-primary-foreground/85" : "text-foreground"}`}>{format.items.map((item) => <li key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{item}</li>)}</ul>
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-current/10 pt-6"><span className="font-display text-2xl font-bold">{format.price}</span><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Formation IA — ${format.name}`)}`} className={`btn ${index === 2 ? "btn-accent" : "btn-primary"}`}>Demander ce format</a></div>
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-current/10 pt-6"><span className="font-display text-2xl font-bold">{format.price}</span><Button asChild variant="ghost" className="h-auto"><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Formation IA — ${format.name}`)}`} className={`btn ${index === 2 ? "btn-accent" : "btn-primary"}`}>Demander ce format</a></Button></div>
               </article>
             ))}
           </div>
@@ -136,7 +136,7 @@ function FormationPage() {
         </div>
       </section>
 
-      <section className="py-20"><div className="container-site flex flex-col items-start justify-between gap-6 rounded-3xl border bg-card p-8 md:flex-row md:items-center md:p-10"><div><p className="eyebrow">Première étape</p><h2 className="mt-3 text-3xl font-bold text-primary">Quel niveau de formation pour vos équipes ?</h2><p className="mt-3 max-w-2xl text-muted-foreground">Le test de maturité vous donne un premier repère. Un échange permet ensuite de construire le programme adapté.</p></div><div className="flex flex-wrap gap-3"><Link to="/test" className="btn btn-outline">Faire le test</Link><a href={CONTACT.rdv} className="btn btn-accent">Prendre rendez-vous</a></div></div></section>
+      <section className="py-20"><div className="container-site flex flex-col items-start justify-between gap-6 rounded-3xl border bg-card p-8 md:flex-row md:items-center md:p-10"><div><p className="eyebrow">Première étape</p><h2 className="mt-3 text-3xl font-bold text-primary">Quel niveau de formation pour vos équipes ?</h2><p className="mt-3 max-w-2xl text-muted-foreground">Le test de maturité vous donne un premier repère. Un échange permet ensuite de construire le programme adapté.</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="ghost" className="h-auto"><Link to="/test" className="btn btn-outline">Faire le test</Link></Button><Button asChild variant="ghost" className="h-auto"><a href={CONTACT.rdv} className="btn btn-accent">Prendre rendez-vous</a></Button></div></div></section>
       <CtaBand />
     </main>
   );

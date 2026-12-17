@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download } from "lucide-react";
 import { CtaBand } from "@/components/SiteLayout";
@@ -111,7 +112,7 @@ function GeoGuide() {
               Vos clients ne se contentent plus de taper trois mots dans Google. Ils demandent à ChatGPT, Perplexity, Gemini ou au mode IA de Google de leur recommander un prestataire. Le GEO consiste à faire en sorte que votre entreprise soit comprise, citée et recommandée dans ces réponses. Bonne nouvelle : pour une TPE ou une PME, l'essentiel repose sur des actions simples.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <a href="/guide-geo-tpe-pme.pdf" download className="btn btn-primary"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le guide en PDF</a>
+              <Button asChild variant="ghost" className="h-auto"><a href="/guide-geo-tpe-pme.pdf" download className="btn btn-primary"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le guide en PDF</a></Button>
               <p className="text-sm text-muted-foreground">8 min de lecture · Plan d’action sur 30 jours</p>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
@@ -220,8 +221,8 @@ function GeoGuide() {
                 Notre thématique SEO / GEO propose une conférence, un atelier avec mini-audit de votre visibilité, une formation pratique et un agent de suivi sur mesure.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Link to="/thematiques/$slug" params={{ slug: "seo-geo" }} className="btn btn-primary">Voir le pack SEO / GEO</Link>
-                <Link to="/test" className="btn btn-outline">Tester ma maturité IA</Link>
+                <Button asChild variant="ghost" className="h-auto"><Link to="/thematiques/$slug" params={{ slug: "seo-geo" }} className="btn btn-primary">Voir le pack SEO / GEO</Link></Button>
+                <Button asChild variant="ghost" className="h-auto"><Link to="/test" className="btn btn-outline">Tester ma maturité IA</Link></Button>
               </div>
             </div>
           </div>

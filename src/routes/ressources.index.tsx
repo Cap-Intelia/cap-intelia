@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check, Download } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/SiteLayout";
@@ -32,11 +33,10 @@ function ResourcesPage() {
               <h2 className="mt-5 text-3xl font-bold leading-tight text-primary md:text-5xl">GEO : comment rendre votre TPE ou PME visible dans les réponses des IA</h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">ChatGPT, Gemini, Perplexity et les réponses IA de Google changent la recherche. Ce guide vous donne une méthode réaliste pour être mieux compris, cité et recommandé.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">{["6 actions concrètes", "Les idées reçues à éviter", "Un plan sur 30 jours", "Des sources officielles"].map((item) => <span key={item} className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-accent" aria-hidden="true" />{item}</span>)}</div>
-              <div className="mt-8 flex flex-wrap gap-3"><Link to="/ressources/guide-geo-tpe-pme" className="btn btn-primary">Lire le guide en ligne <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link><a href="/guide-geo-tpe-pme.pdf" download className="btn btn-outline"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le PDF</a></div>
+              <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="ghost" className="h-auto"><Link to="/ressources/guide-geo-tpe-pme" className="btn btn-primary">Lire le guide en ligne <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></Button><Button asChild variant="ghost" className="h-auto"><a href="/guide-geo-tpe-pme.pdf" download className="btn btn-outline"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le PDF</a></Button></div>
               <p className="mt-4 text-sm text-muted-foreground">8 minutes de lecture · Conçu pour les dirigeants et équipes de TPE / PME</p>
             </div>
             <div className="relative flex min-h-80 items-center justify-center overflow-hidden bg-primary p-10 text-primary-foreground">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
               <div className="relative w-full max-w-xs rotate-2 rounded-2xl border border-primary-foreground/20 bg-primary-soft p-7 shadow-soft transition hover:rotate-0"><BookOpen className="h-9 w-9 text-accent-soft" aria-hidden="true" /><p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-accent-soft">Guide pratique</p><p className="mt-3 font-display text-3xl font-bold leading-tight">Le GEO pour les TPE & PME</p><p className="mt-6 text-sm text-primary-foreground/70">Comprendre · Agir · Mesurer</p></div>
             </div>
           </article>

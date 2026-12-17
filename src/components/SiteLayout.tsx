@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { Button } from "@/components/ui/button";
 import { CONTACT, GROUPS, PILLARS, THEMES } from "@/lib/site";
 
 const NAV = [
@@ -35,10 +36,10 @@ export function Header() {
           <Link to="/test" className="btn btn-outline">Tester ma maturité IA</Link>
           <a href={CONTACT.rdv} className="btn btn-primary">Prendre rendez-vous</a>
         </div>
-        <button className="lg:hidden md:hidden text-primary" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
+        <Button variant="ghost" size="icon" className="lg:hidden text-primary" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>☰</Button>
       </div>
       {open && (
-        <div className="container-site flex flex-col gap-4 pb-6 md:hidden">
+        <div className="container-site flex flex-col gap-4 pb-6 lg:hidden">
           {NAV.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</Link>)}
           <Link to="/test" className="btn btn-accent">Tester ma maturité IA</Link>
           <a href={CONTACT.rdv} className="btn btn-primary">Prendre rendez-vous</a>

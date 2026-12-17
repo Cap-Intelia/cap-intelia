@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, Bot, Check, Download, GraduationCap } from "lucide-react";
 import { CtaBand } from "@/components/SiteLayout";
@@ -26,11 +27,10 @@ function Home() {
   return (
     <main>
       <section className="relative overflow-hidden py-14 md:py-20">
-        <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
         <div className="container-site relative">
           <div className="max-w-4xl animate-in fade-in slide-in-from-bottom-4 duration-700">
             <p className="eyebrow">L’IA utile aux TPE et PME françaises</p>
-            <h1 className="mt-5 text-5xl font-bold leading-[1.02] text-primary md:text-7xl">Deux façons de faire décoller votre entreprise avec l’IA.</h1>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.08] text-primary md:text-6xl">Formation IA et agents IA pour votre entreprise.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Donnez à vos salariés les bons réflexes, puis confiez les tâches répétitives à des agents IA bien encadrés. Nous vous accompagnons du premier atelier au premier cas d’usage en production.</p>
           </div>
 
@@ -52,7 +52,6 @@ function Home() {
             </Link>
 
             <Link to="/agents-ia" className="group relative flex min-h-[430px] flex-col overflow-hidden rounded-3xl bg-primary p-8 text-primary-foreground shadow-soft transition duration-300 hover:-translate-y-1 md:p-10">
-              <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
               <div className="absolute -right-5 -top-10 font-display text-[12rem] font-bold leading-none text-primary-foreground/5">02</div>
               <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
                 <Bot className="h-7 w-7" aria-hidden="true" />
@@ -75,8 +74,8 @@ function Home() {
               <p className="mt-1 text-muted-foreground">Situez votre entreprise en 5 questions et recevez une première orientation.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/test" className="btn btn-accent">Tester ma maturité IA</Link>
-              <a href={CONTACT.rdv} className="btn btn-outline">Prendre rendez-vous</a>
+              <Button asChild variant="ghost" className="h-auto"><Link to="/test" className="btn btn-accent">Tester ma maturité IA</Link></Button>
+              <Button asChild variant="ghost" className="h-auto"><a href={CONTACT.rdv} className="btn btn-outline">Prendre rendez-vous</a></Button>
             </div>
           </div>
         </div>
@@ -90,8 +89,8 @@ function Home() {
               <h2 className="mt-5 max-w-2xl text-3xl font-bold leading-tight text-primary md:text-5xl">GEO : rendez votre PME visible dans les réponses des IA.</h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">Comprenez comment ChatGPT et Google choisissent leurs sources, appliquez 6 actions concrètes et lancez votre plan GEO sur 30 jours.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/ressources/guide-geo-tpe-pme" className="btn btn-primary">Lire le guide <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
-                <a href="/guide-geo-tpe-pme.pdf" download className="btn btn-outline"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le PDF</a>
+                <Button asChild variant="ghost" className="h-auto"><Link to="/ressources/guide-geo-tpe-pme" className="btn btn-primary">Lire le guide <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></Button>
+                <Button asChild variant="ghost" className="h-auto"><a href="/guide-geo-tpe-pme.pdf" download className="btn btn-outline"><Download className="mr-2 h-4 w-4" aria-hidden="true" /> Télécharger le PDF</a></Button>
               </div>
             </div>
             <div className="relative flex min-h-72 items-center justify-center overflow-hidden bg-primary p-10 text-primary-foreground">

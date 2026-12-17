@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Bot, Check, Headphones, Mail, Radar, ShieldCheck, ShoppingBag, Users, X } from "lucide-react";
 import { CtaBand } from "@/components/SiteLayout";
@@ -43,13 +44,12 @@ function AgentsPage() {
   return (
     <main>
       <section className="relative overflow-hidden py-16 md:py-24">
-        <div className="pointer-events-none absolute -right-20 top-0 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <p className="eyebrow">Agents IA pour les entreprises</p>
             <h1 className="mt-5 text-5xl font-bold leading-[1.03] text-primary md:text-7xl">Confiez les tâches répétitives à l’IA. Gardez les décisions entre vos mains.</h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">Nous concevons des agents IA autour d’un processus précis : ils lisent des informations, appliquent vos règles, produisent un résultat et sollicitent une personne lorsque c’est nécessaire.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Diagnostic d’un cas d’usage pour un agent IA")}`} className="btn btn-accent">Décrire mon cas d’usage <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a><a href="#cas-usage" className="btn btn-outline">Voir ce qu’un agent peut faire</a></div>
+            <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="ghost" className="h-auto"><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Diagnostic d’un cas d’usage pour un agent IA")}`} className="btn btn-accent">Décrire mon cas d’usage <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a></Button><Button asChild variant="ghost" className="h-auto"><a href="#cas-usage" className="btn btn-outline">Voir ce qu’un agent peut faire</a></Button></div>
           </div>
           <div className="rounded-3xl bg-primary p-8 text-primary-foreground shadow-soft md:p-10">
             <Bot className="h-10 w-10 text-accent-soft" aria-hidden="true" />
@@ -90,7 +90,7 @@ function AgentsPage() {
 
       <section className="bg-primary py-20 text-primary-foreground">
         <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-soft">Notre méthode de déploiement</p><h2 className="mt-4 text-3xl font-bold md:text-5xl">Commencer petit. Prouver l’utilité. Étendre ensuite.</h2><p className="mt-5 text-lg text-primary-foreground/70">Le déploiement est réalisé sur mesure. Nous privilégions un premier périmètre lisible, avec des utilisateurs impliqués dès les tests.</p><Link to="/thematiques/$slug" params={{ slug: "agents-ia" }} className="btn btn-accent mt-8">Voir le pack Agents IA <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></div>
+          <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-soft">Notre méthode de déploiement</p><h2 className="mt-4 text-3xl font-bold md:text-5xl">Commencer petit. Prouver l’utilité. Étendre ensuite.</h2><p className="mt-5 text-lg text-primary-foreground/70">Le déploiement est réalisé sur mesure. Nous privilégions un premier périmètre lisible, avec des utilisateurs impliqués dès les tests.</p><Button asChild variant="ghost" className="h-auto"><Link to="/thematiques/$slug" params={{ slug: "agents-ia" }} className="btn btn-accent mt-8">Voir le pack Agents IA <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></Button></div>
           <div className="space-y-3">{STEPS.map(([title, text], index) => <div key={title} className="grid gap-3 rounded-2xl border border-primary-foreground/15 bg-primary-soft p-5 sm:grid-cols-[48px_130px_1fr] sm:items-center"><span className="font-display text-2xl font-bold text-accent-soft">0{index + 1}</span><h3 className="text-xl font-bold">{title}</h3><p className="text-sm leading-relaxed text-primary-foreground/75">{text}</p></div>)}</div>
         </div>
       </section>
@@ -102,7 +102,7 @@ function AgentsPage() {
         </div>
       </section>
 
-      <section className="pb-20"><div className="container-site rounded-3xl border bg-card p-8 md:p-12"><div className="grid items-center gap-8 md:grid-cols-[1fr_auto]"><div><p className="eyebrow">Votre premier agent</p><h2 className="mt-3 text-3xl font-bold text-primary md:text-4xl">Quelle tâche répétitive vous ferait gagner le plus de temps ?</h2><p className="mt-4 max-w-2xl text-muted-foreground">Décrivez-la simplement : déclencheur, étapes, outils utilisés et résultat attendu. Nous vous aidons à vérifier si elle se prête à un agent IA. Déploiement sur devis.</p></div><div className="flex flex-col gap-3"><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Mon cas d’usage pour un agent IA")}&body=${encodeURIComponent("La tâche à automatiser :\nLes étapes actuelles :\nLes outils utilisés :\nLe résultat attendu :")}`} className="btn btn-accent">Décrire ma tâche <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a><Link to="/test" className="btn btn-outline">Tester ma maturité IA</Link></div></div></div></section>
+      <section className="pb-20"><div className="container-site rounded-3xl border bg-card p-8 md:p-12"><div className="grid items-center gap-8 md:grid-cols-[1fr_auto]"><div><p className="eyebrow">Votre premier agent</p><h2 className="mt-3 text-3xl font-bold text-primary md:text-4xl">Quelle tâche répétitive vous ferait gagner le plus de temps ?</h2><p className="mt-4 max-w-2xl text-muted-foreground">Décrivez-la simplement : déclencheur, étapes, outils utilisés et résultat attendu. Nous vous aidons à vérifier si elle se prête à un agent IA. Déploiement sur devis.</p></div><div className="flex flex-col gap-3"><Button asChild variant="ghost" className="h-auto"><a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Mon cas d’usage pour un agent IA")}&body=${encodeURIComponent("La tâche à automatiser :\nLes étapes actuelles :\nLes outils utilisés :\nLe résultat attendu :")}`} className="btn btn-accent">Décrire ma tâche <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a></Button><Button asChild variant="ghost" className="h-auto"><Link to="/test" className="btn btn-outline">Tester ma maturité IA</Link></Button></div></div></div></section>
       <CtaBand />
     </main>
   );
